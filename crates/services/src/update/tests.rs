@@ -2,7 +2,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 
 use sha2::{Digest, Sha256};
 
-use super::integrity::{DownloadCheck, percent_of};
+use super::integrity::{DownloadCheck, hex_of, percent_of};
 use super::release::{GithubAsset, GithubRelease, Version, is_release_file, release_of};
 use super::swap::{marker_path, old_path};
 use super::*;
@@ -43,7 +43,16 @@ fn scratch_dir() -> PathBuf {
 }
 
 fn sha256_hex(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
+    hex_of(&Sha256::digest(bytes))
+}
+
+#[test]
+fn hex_of_writes_sha256_as_sha256sums_does() {
+    // FIPS 180-2's test vector for "abc".
+    assert_eq!(
+        sha256_hex(b"abc"),
+        "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    );
 }
 
 // ---- versions and releases ----

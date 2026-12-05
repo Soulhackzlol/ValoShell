@@ -41,12 +41,18 @@ impl DownloadCheck {
         if self.received != self.expected_size {
             return Err(UpdateError::Truncated);
         }
-        let actual = format!("{:x}", self.hasher.finalize());
+        let actual = hex_of(&self.hasher.finalize());
         if actual != expected_hash {
             return Err(UpdateError::HashMismatch);
         }
         Ok(())
     }
+}
+
+/// Lowercase hex, as SHA256SUMS.txt writes a hash. sha2 0.11's digest no longer formats as hex
+/// itself, so the bytes are written out here.
+pub fn hex_of(digest: &[u8]) -> String {
+    digest.iter().map(|byte| format!("{byte:02x}")).collect()
 }
 
 pub fn percent_of(received: u64, total: u64) -> u8 {
