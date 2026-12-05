@@ -15,10 +15,10 @@
     "build": "tauri build --no-bundle"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.12.6",
+    "@tauri-apps/cli": "^2.13.0",
     "typescript": "^5.9.3",
-    "vite": "^8.4.0",
-    "vite-plugin-solid": "^2.11.14",
+    "vite": "^8.4.1",
+    "vite-plugin-solid": "^2.11.17",
     "vitest": "^4.1.12"
   },
   "dependencies": {
@@ -31,13 +31,13 @@
     "@fontsource/anton": "^5.3.0",
     "@fontsource/rajdhani": "^5.3.0",
     "@fontsource/share-tech-mono": "^5.3.0",
-    "@kobalte/core": "^0.13.14",
-    "@solidjs/router": "^1.0.0",
-    "@tanstack/solid-virtual": "^3.13.55",
-    "@tauri-apps/api": "^2.12.5",
+    "@kobalte/core": "^0.13.15",
+    "@solidjs/router": "^1.0.3",
+    "@tanstack/solid-virtual": "^3.13.58",
+    "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-global-shortcut": "^2.4.1",
     "@tauri-apps/plugin-opener": "^2.7.3",
-    "lucide-solid": "^1.82.0",
-    "solid-js": "^1.9.17"
+    "lucide-solid": "^1.86.0",
+    "solid-js": "^1.9.20"
   }
 }
