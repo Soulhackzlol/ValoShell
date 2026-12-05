@@ -21,6 +21,16 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: vitest
         update-types: ["version-update:semver-major"]
+      # Solid 2 is a rewrite: the framework, its router, its Vite plugin and Kobalte (whose 0.x
+      # minors are its breaking releases) move together in one planned migration, not a bump.
+      - dependency-name: solid-js
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@solidjs/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: vite-plugin-solid
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@kobalte/core"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: /
